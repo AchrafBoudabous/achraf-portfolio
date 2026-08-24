@@ -86,6 +86,28 @@ export const projects = [
   },
   {
     id: 6,
+    title: "AgentAudit",
+    badge: "Personal Project",
+    description:
+      "Open-source Python package that QA-tests LLM-based agents the way you'd test any other software — accuracy, robustness, fairness, and prompt-injection security — using a second LLM as an automated judge. Generalizes the QA framework from my master's thesis into a provider-agnostic tool: point it at any HTTP endpoint or Python callable, run a curated library of real jailbreak/injection patterns plus custom test cases, and get a pass/fail HTML report that can gate CI. Ships with a real pytest plugin (auto-collects test cases as named pytest tests) and multi-provider judge support (Groq, OpenAI, and any OpenAI-compatible endpoint). Published on PyPI.",
+    technologies: [
+      "Python",
+      "Click",
+      "OpenAI SDK",
+      "Groq",
+      "FastAPI",
+      "pytest",
+      "GitHub Actions",
+      "Jinja2",
+      "CI/CD",
+    ],
+    institution: "Personal Project",
+    year: "2026",
+    github: "https://github.com/AchrafBoudabous/agentaudit",
+    demo: "https://pypi.org/project/agentgrader/",
+  },
+  {
+    id: 7,
     title: "FastAPI SQLModel Starter",
     badge: "Personal Project",
     description:
@@ -108,7 +130,7 @@ export const projects = [
     demo: null,
   },
   {
-    id: 7,
+    id: 8,
     title: "JobTracker",
     badge: "Personal Project",
     description:
@@ -128,7 +150,7 @@ export const projects = [
     demo: null,
   },
   {
-    id: 8,
+    id: 9,
     title: "Karim Boudabous — Sports Coach Portfolio",
     badge: "Personal Project",
     description:
@@ -149,7 +171,7 @@ export const projects = [
     demo: null,
   },
   {
-    id: 9,
+    id: 10,
     title: "Time-Waster Detection Tool",
     badge: "Personal Project",
     description:
@@ -169,7 +191,7 @@ export const projects = [
     demo: null,
   },
   {
-    id: 10,
+    id: 11,
     title: "Fake News Detector",
     badge: "Personal Project",
     description:
@@ -189,7 +211,7 @@ export const projects = [
     demo: null,
   },
   {
-    id: 11,
+    id: 12,
     title: "Image Color Palette Extractor",
     badge: "Personal Project",
     description:
@@ -201,7 +223,7 @@ export const projects = [
     demo: null,
   },
   {
-    id: 12,
+    id: 13,
     title: "Football Field Booking System",
     badge: "Personal Project",
     description:
@@ -213,7 +235,7 @@ export const projects = [
     demo: null,
   },
   {
-    id: 13,
+    id: 14,
     title: "Expense Tracker Web App",
     badge: "Personal Project",
     description:
@@ -225,7 +247,7 @@ export const projects = [
     demo: null,
   },
   {
-    id: 14,
+    id: 15,
     title: "File Converter and Merger",
     badge: "Personal Project",
     description:
