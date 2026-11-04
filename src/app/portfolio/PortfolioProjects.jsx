@@ -1,99 +1,115 @@
 'use client';
 
-import { useState } from 'react';
+import { useDeferredValue, useMemo, useState } from 'react';
+import { Search, X } from 'lucide-react';
+import ProjectCard from '@/components/ProjectCard';
+import { FILTERS, FILTER_LABELS } from '@/data/projects';
+import { projectTime } from '../lib/formatDate';
 import styles from './portfolio.module.css';
-
-const badgeVariant = (badge) => {
-  if (badge.toLowerCase().includes('thesis')) return 'thesis';
-  if (badge.toLowerCase().includes('work')) return 'work';
-  return 'personal';
-};
-
-const FILTERS = ['All', 'Masters Thesis', "Bachelor's Thesis", 'Work Project', 'Personal Project'];
 
 export default function PortfolioProjects({ projects }) {
   const [active, setActive] = useState('All');
+  const [query, setQuery] = useState('');
+  const [sort, setSort] = useState('newest');
+  const deferredQuery = useDeferredValue(query);
 
-  const filtered = active === 'All'
-    ? projects
-    : projects.filter((p) => p.badge === active);
+  const counts = useMemo(() => {
+    const c = { All: projects.length };
+    for (const p of projects) c[p.badge] = (c[p.badge] || 0) + 1;
+    return c;
+  }, [projects]);
+
+  const visible = useMemo(() => {
+    const q = deferredQuery.trim().toLowerCase();
+    const list = projects.filter((p) => {
+      if (active !== 'All' && p.badge !== active) return false;
+      if (!q) return true;
+      return [p.title, p.description, p.institution, ...p.technologies].join(' ').toLowerCase().includes(q);
+    });
+    return list.sort((a, b) => (sort === 'newest' ? projectTime(b) - projectTime(a) : projectTime(a) - projectTime(b)));
+  }, [projects, active, deferredQuery, sort]);
+
+  const reset = () => {
+    setActive('All');
+    setQuery('');
+  };
 
   return (
-    <section className={styles.projectsSection}>
-      <div className={styles.projectsContainer}>
+    <section className={`section ${styles.projects}`} aria-labelledby="projects-heading">
+      <div className="container">
+        <h2 id="projects-heading" className="sr-only">
+          Project list
+        </h2>
 
-        <div className={styles.filters}>
-          {FILTERS.map((f) => (
+        <div className={styles.toolbar}>
+          <div className={styles.searchWrap}>
+            <label htmlFor="project-search" className="sr-only">
+              Search projects
+            </label>
+            <Search size={18} className={styles.searchIcon} aria-hidden />
+            <input
+              id="project-search"
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search by name or technology (e.g. FastAPI, Supabase)"
+              className={styles.search}
+              autoComplete="off"
+            />
+            {query && (
+              <button type="button" className={styles.clear} onClick={() => setQuery('')} aria-label="Clear search">
+                <X size={16} aria-hidden />
+              </button>
+            )}
+          </div>
+
+          <div className={styles.sortWrap}>
+            <label htmlFor="project-sort" className={styles.sortLabel}>
+              Sort
+            </label>
+            <select id="project-sort" value={sort} onChange={(e) => setSort(e.target.value)} className={styles.sort}>
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+            </select>
+          </div>
+        </div>
+
+        <div className={styles.filters} role="group" aria-label="Filter by project type">
+          {FILTERS.filter((f) => counts[f]).map((f) => (
             <button
               key={f}
+              type="button"
               onClick={() => setActive(f)}
-              className={`${styles.filterBtn} ${active === f ? styles.filterBtnActive : ''}`}
+              aria-pressed={active === f}
+              className={`${styles.filter} ${active === f ? styles.filterActive : ''}`}
             >
-              {f}
+              {FILTER_LABELS[f] || f}
+              <span className={styles.count}>{counts[f]}</span>
             </button>
           ))}
         </div>
 
-        <div className={styles.grid}>
-          {filtered.map((project) => (
-            <article key={project.id} className={styles.projectCard}>
+        <p className={styles.resultCount} role="status" aria-live="polite">
+          Showing {visible.length} of {projects.length} projects
+        </p>
 
-              <div className={styles.cardTop}>
-                <span className={`${styles.badge} ${styles[badgeVariant(project.badge)]}`}>
-                  {project.badge}
-                </span>
-                <span className={styles.year}>{project.year}</span>
-              </div>
-
-              <h2 className={styles.cardTitle}>{project.title}</h2>
-
-              <p className={styles.institution}>{project.institution}</p>
-
-              <p className={styles.description}>{project.description}</p>
-
-              <div className={styles.technologies}>
-                {project.technologies.map((tech, index) => (
-                  <span key={index} className={styles.tech}>{tech}</span>
-                ))}
-              </div>
-
-              {(project.github || project.demo) && (
-                <div className={styles.links}>
-                  {project.github && (
-                    <a
-                      href={project.github}
-                      className={styles.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                      </svg>
-                      <span>GitHub</span>
-                    </a>
-                  )}
-                  {project.demo && (
-                    <a
-                      href={project.demo}
-                      className={styles.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                        <polyline points="15 3 21 3 21 9" />
-                        <line x1="10" y1="14" x2="21" y2="3" />
-                      </svg>
-                      <span>Live Demo</span>
-                    </a>
-                  )}
-                </div>
-              )}
-
-            </article>
-          ))}
-        </div>
-
+        {visible.length > 0 ? (
+          <ul className={styles.grid} role="list">
+            {visible.map((project) => (
+              <li key={project.id}>
+                <ProjectCard project={project} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div className={styles.empty}>
+            <p className={styles.emptyTitle}>No projects match your search.</p>
+            <p>Try a different keyword or clear the filters.</p>
+            <button type="button" className="btn btn-secondary" onClick={reset}>
+              Clear filters
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

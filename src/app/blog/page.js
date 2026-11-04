@@ -1,61 +1,67 @@
 import Link from 'next/link';
-import styles from './blog.module.css';
-import { blogPosts } from '../../data/blogs';
+import { ArrowRight, Calendar, Clock } from 'lucide-react';
+import { blogPosts } from '@/data/blogs';
 import { formatDateUTC } from '../lib/formatDate';
+import styles from './blog.module.css';
 
 export const metadata = {
   title: 'Blog',
-  description: 'Read my latest articles on software engineering, AI, automation, and technology.',
+  description: 'Articles on software engineering, AI quality assurance, automation, and technology.',
+  alternates: { canonical: '/blog' },
 };
 
 export default function Blog() {
-  return (
-    <main className={styles.main}>
+  const posts = [...blogPosts].sort((a, b) => new Date(b.date) - new Date(a.date));
 
-      {/* Hero */}
-      <section className={styles.hero}>
-        <div className={styles.gridLines} aria-hidden="true" />
-        <div className={styles.container}>
-          <span className={styles.heroComment}>// blog</span>
-          <h1 className={styles.title}>Blog</h1>
-          <p className={styles.subtitle}>
-            Insights on software engineering, AI, automation, and technology trends.
-          </p>
+  return (
+    <>
+      <section className="page-hero">
+        <div className="container">
+          <span className="eyebrow">Blog</span>
+          <h1 className="page-title">Writing</h1>
+          <p className="page-lead">Insights on software engineering, AI, automation, and technology trends.</p>
         </div>
       </section>
 
-      {/* Posts */}
-      <section className={styles.blogSection}>
-        <div className={styles.container}>
-          {blogPosts.length === 0 ? (
-            <div className={styles.emptyState}>
-              <span className={styles.emptyComment}>// coming_soon</span>
-              <h2>Posts incoming</h2>
+      <section className="section">
+        <div className="container">
+          {posts.length === 0 ? (
+            <div className={styles.empty}>
+              <h2>Posts coming soon</h2>
               <p>Articles on software engineering, AI, and automation — stay tuned.</p>
             </div>
           ) : (
-            <div className={styles.blogGrid}>
-              {[...blogPosts].sort((a, b) => new Date(b.date) - new Date(a.date)).map((post) => (
-                <article key={post.id} className={styles.blogCard}>
-                  <div className={styles.cardHeader}>
+            <ul className={styles.grid} role="list">
+              {posts.map((post) => (
+                <li key={post.id}>
+                  <article className={`card card-hover ${styles.card}`}>
                     <span className={styles.category}>{post.category}</span>
-                    <span className={styles.readTime}>{post.readTime}</span>
-                  </div>
-                  <h2 className={styles.postTitle}>{post.title}</h2>
-                  <p className={styles.excerpt}>{post.excerpt}</p>
-                  <div className={styles.cardFooter}>
-                    <span className={styles.date}>{formatDateUTC(post.date)}</span>
-                    <Link href={`/blog/${post.slug}`} className={styles.readMore}>
-                      Read more →
-                    </Link>
-                  </div>
-                </article>
+                    <h2 className={styles.cardTitle}>
+                      <Link href={`/blog/${post.slug}`} className={styles.cardLink}>
+                        {post.title}
+                      </Link>
+                    </h2>
+                    <p className={styles.excerpt}>{post.excerpt}</p>
+                    <div className={styles.meta}>
+                      <span>
+                        <Calendar size={14} aria-hidden />
+                        <time dateTime={post.date}>{formatDateUTC(post.date)}</time>
+                      </span>
+                      <span>
+                        <Clock size={14} aria-hidden />
+                        {post.readTime}
+                      </span>
+                    </div>
+                    <span className={styles.readMore} aria-hidden>
+                      Read article <ArrowRight size={16} />
+                    </span>
+                  </article>
+                </li>
               ))}
-            </div>
+            </ul>
           )}
         </div>
       </section>
-
-    </main>
+    </>
   );
 }

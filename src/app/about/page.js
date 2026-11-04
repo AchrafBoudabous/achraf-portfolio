@@ -1,34 +1,63 @@
-import styles from './about.module.css';
+import Link from 'next/link';
+import {
+  ArrowRight, Award, Bot, Brain, ChartColumn, Cloud, Code, Database, FileText, GitBranch, Globe,
+  MessageCircle, RefreshCw, Rocket, ScanSearch, Timer, Users, Wrench, Zap,
+} from 'lucide-react';
 import { about } from '@/data/about';
+import styles from './about.module.css';
 
 export const metadata = {
   title: 'About',
   description:
-    'Learn more about Achraf Boudabous - Software Engineer specializing in AI, automation, and full-stack development.',
+    'About Achraf Boudabous: software engineer specializing in AI, automation, and full-stack development. Experience, education, skills, and certifications.',
+  alternates: { canonical: '/about' },
 };
+
+const ICONS = {
+  bot: Bot, zap: Zap, code: Code, globe: Globe, cloud: Cloud, database: Database, git: GitBranch,
+  chart: ChartColumn, wrench: Wrench, message: MessageCircle, brain: Brain, timer: Timer, file: FileText,
+  users: Users, search: ScanSearch, refresh: RefreshCw, rocket: Rocket,
+};
+
+const Icon = ({ name, size = 18 }) => {
+  const C = ICONS[name] || Code;
+  return <C size={size} aria-hidden />;
+};
+
+const SECTIONS = [
+  ['experience', 'Experience'],
+  ['education', 'Education'],
+  ['skills', 'Skills'],
+  ['certifications', 'Certifications'],
+  ['languages', 'Languages'],
+];
 
 export default function About() {
   return (
-    <main className={styles.main}>
-
-      {/* Hero */}
-      <section className={styles.hero}>
-        <div className={styles.gridLines} aria-hidden />
-        <div className={styles.container}>
-          <span className={styles.heroComment}>// about_me</span>
-          <h1 className={styles.title}>{about.hero.title}</h1>
-          <p className={styles.subtitle}>{about.hero.subtitle}</p>
+    <>
+      <section className="page-hero">
+        <div className="container">
+          <span className="eyebrow">About me</span>
+          <h1 className="page-title">{about.hero.title}</h1>
+          <p className="page-lead">{about.hero.subtitle}</p>
+          <nav aria-label="On this page" className={styles.toc}>
+            {SECTIONS.map(([id, label]) => (
+              <a key={id} href={`#${id}`} className={styles.tocLink}>
+                {label}
+              </a>
+            ))}
+          </nav>
         </div>
       </section>
 
       {/* Bio */}
-      <section className={styles.section}>
-        <div className={styles.container}>
-          <div className={styles.sectionHeader}>
-            <span className={styles.comment}>// bio</span>
-            <h2 className={styles.sectionTitle}>Who I Am</h2>
+      <section className="section" aria-labelledby="bio">
+        <div className={`container ${styles.split}`}>
+          <div className="section-head">
+            <span className="eyebrow">Bio</span>
+            <h2 id="bio" className="section-title">Who I am</h2>
           </div>
-          <div className={styles.bioContent}>
+          <div className={styles.prose}>
             {about.bio.map((p, i) => (
               <p key={i}>{p}</p>
             ))}
@@ -37,149 +66,153 @@ export default function About() {
       </section>
 
       {/* Experience */}
-      <section className={`${styles.section} ${styles.altSection}`}>
-        <div className={styles.container}>
-          <div className={styles.sectionHeader}>
-            <span className={styles.comment}>// professional_experience</span>
-            <h2 className={styles.sectionTitle}>Experience</h2>
+      <section className="section section-alt" aria-labelledby="experience">
+        <div className="container">
+          <div className="section-head">
+            <span className="eyebrow">Career</span>
+            <h2 id="experience" className="section-title">Experience</h2>
           </div>
-          <div className={styles.timeline}>
+          <ol className={styles.timeline} role="list">
             {about.experience.map((item, idx) => (
-              <div className={styles.timelineItem} key={`${item.role}-${idx}`}>
-                <div className={styles.timelineDot} />
-                <div className={styles.timelineContent}>
+              <li className={styles.timelineItem} key={`${item.role}-${idx}`}>
+                <div className={`card ${styles.timelineCard}`}>
                   <div className={styles.timelineHeader}>
-                    <h3>{item.role}</h3>
-                    <span className={styles.timelinePeriod}>{item.period}</span>
+                    <h3 className={styles.timelineTitle}>{item.role}</h3>
+                    <span className={styles.period}>{item.period}</span>
                   </div>
-                  <p className={styles.institution}>
+                  <p className={styles.org}>
                     {item.institution}
                     <span className={styles.location}> · {item.location}</span>
                   </p>
-                  <ul className={styles.responsibilities}>
+                  <ul className={styles.bullets}>
                     {item.bullets.map((b, i) => (
                       <li key={i}>{b}</li>
                     ))}
                   </ul>
                 </div>
-              </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
       {/* Education */}
-      <section className={styles.section}>
-        <div className={styles.container}>
-          <div className={styles.sectionHeader}>
-            <span className={styles.comment}>// education</span>
-            <h2 className={styles.sectionTitle}>Education</h2>
+      <section className="section" aria-labelledby="education">
+        <div className="container">
+          <div className="section-head">
+            <span className="eyebrow">Studies</span>
+            <h2 id="education" className="section-title">Education</h2>
           </div>
-          <div className={styles.timeline}>
+          <ol className={styles.timeline} role="list">
             {about.education.map((edu, idx) => (
-              <div className={styles.timelineItem} key={`${edu.degree}-${idx}`}>
-                <div className={`${styles.timelineDot} ${styles.timelineDotAlt}`} />
-                <div className={styles.timelineContent}>
+              <li className={styles.timelineItem} key={`${edu.degree}-${idx}`}>
+                <div className={`card ${styles.timelineCard}`}>
                   <div className={styles.timelineHeader}>
-                    <h3>{edu.degree}</h3>
-                    <span className={styles.timelinePeriod}>{edu.period}</span>
+                    <h3 className={styles.timelineTitle}>{edu.degree}</h3>
+                    <span className={styles.period}>{edu.period}</span>
                   </div>
-                  <p className={styles.institution}>{edu.institution}</p>
-                  <p className={styles.description}>{edu.description}</p>
+                  <p className={styles.org}>{edu.institution}</p>
+                  <p className={styles.eduDesc}>{edu.description}</p>
                 </div>
-              </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      {/* Technical Skills */}
-      <section className={`${styles.section} ${styles.altSection}`}>
-        <div className={styles.container}>
-          <div className={styles.sectionHeader}>
-            <span className={styles.comment}>// technical_skills</span>
-            <h2 className={styles.sectionTitle}>Technical Skills</h2>
+      {/* Technical skills */}
+      <section className="section section-alt" aria-labelledby="skills">
+        <div className="container">
+          <div className="section-head">
+            <span className="eyebrow">Toolbox</span>
+            <h2 id="skills" className="section-title">Technical skills</h2>
           </div>
           <div className={styles.skillsGrid}>
-            {about.skills.map((group, idx) => (
-              <div className={styles.skillCategory} key={`${group.category}-${idx}`}>
-                <h3>{group.category}</h3>
-                <div className={styles.skillTags}>
+            {about.skills.map((group) => (
+              <div className={`card ${styles.skillCard}`} key={group.category}>
+                <h3 className={styles.skillTitle}>
+                  <span className={styles.iconBox}>
+                    <Icon name={group.icon} />
+                  </span>
+                  {group.category}
+                </h3>
+                <ul className="chip-list" role="list">
                   {group.items.map((s) => (
-                    <span key={s}>{s}</span>
+                    <li key={s} className="chip">
+                      {s}
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* Soft Skills */}
-      <section className={styles.section}>
-        <div className={styles.container}>
-          <div className={styles.sectionHeader}>
-            <span className={styles.comment}>// soft_skills</span>
-            <h2 className={styles.sectionTitle}>Soft Skills</h2>
-          </div>
-          <div className={styles.softSkillsGrid}>
+          <h3 className={styles.subhead}>Soft skills</h3>
+          <ul className={styles.softGrid} role="list">
             {about.softSkills.map((s) => (
-              <div className={styles.softSkill} key={s.label}>
-                <span className={styles.softSkillIcon}>{s.icon}</span>
-                <h3>{s.label}</h3>
-              </div>
+              <li className={styles.softSkill} key={s.label}>
+                <span className={styles.iconBox}>
+                  <Icon name={s.icon} />
+                </span>
+                {s.label}
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
       {/* Certifications */}
-      <section className={`${styles.section} ${styles.altSection}`}>
-        <div className={styles.container}>
-          <div className={styles.sectionHeader}>
-            <span className={styles.comment}>// certifications</span>
-            <h2 className={styles.sectionTitle}>Certifications</h2>
+      <section className="section" aria-labelledby="certifications">
+        <div className="container">
+          <div className="section-head">
+            <span className="eyebrow">Credentials</span>
+            <h2 id="certifications" className="section-title">Certifications</h2>
           </div>
-          <div className={styles.certificatesGrid}>
+          <ul className={styles.certGrid} role="list">
             {about.certifications.map((c) => (
-              <div className={styles.certificate} key={c}>
-                <span className={styles.certAccent}>▹</span>
+              <li className={styles.cert} key={c}>
+                <Award size={18} className={styles.certIcon} aria-hidden />
                 {c}
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
       {/* Languages */}
-      <section className={styles.section}>
-        <div className={styles.container}>
-          <div className={styles.sectionHeader}>
-            <span className={styles.comment}>// languages</span>
-            <h2 className={styles.sectionTitle}>Languages</h2>
+      <section className="section section-alt" aria-labelledby="languages">
+        <div className="container">
+          <div className="section-head">
+            <span className="eyebrow">Communication</span>
+            <h2 id="languages" className="section-title">Languages</h2>
           </div>
-          <div className={styles.languagesGrid}>
+          <dl className={styles.langGrid}>
             {about.languages.map((l) => (
-              <div className={styles.language} key={l.name}>
-                <h3>{l.name}</h3>
-                <p className={styles.languageLevel}>{l.level}</p>
+              <div className={`card ${styles.lang}`} key={l.name}>
+                <dt className={styles.langName}>{l.name}</dt>
+                <dd className={styles.langLevel}>{l.level}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
 
       {/* Interests */}
-      <section className={`${styles.section} ${styles.interestsSection}`}>
-        <div className={styles.container}>
-          <div className={styles.sectionHeader}>
-            <span className={styles.comment}>// personal_interests</span>
-            <h2 className={styles.sectionTitle}>Beyond the Code</h2>
+      <section className="section" aria-labelledby="interests">
+        <div className={`container ${styles.split}`}>
+          <div className="section-head">
+            <span className="eyebrow">Personal</span>
+            <h2 id="interests" className="section-title">Beyond the code</h2>
           </div>
-          <p className={styles.interestsParagraph}>{about.interestsParagraph}</p>
+          <div className={styles.prose}>
+            <p>{about.interestsParagraph}</p>
+            <Link href="/contact" className="btn btn-primary">
+              Let&apos;s talk
+              <ArrowRight size={18} className="arrow" aria-hidden />
+            </Link>
+          </div>
         </div>
       </section>
-
-    </main>
+    </>
   );
 }
