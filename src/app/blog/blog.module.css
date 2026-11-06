@@ -164,6 +164,18 @@
   margin-top: 0.75em;
 }
 
+.postBody ul,
+.postBody ol {
+  padding-left: 1.4em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+}
+
+.postBody li::marker {
+  color: var(--accent);
+}
+
 .postBody strong {
   color: var(--fg);
   font-weight: 600;

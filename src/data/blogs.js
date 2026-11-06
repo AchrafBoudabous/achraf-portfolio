@@ -440,6 +440,79 @@ export const blogPosts = [
   <p>That shift is what I will carry forward.</p>
 `,
 },
+{
+  id: 7,
+  slug: 'four-years-in-germany',
+  title: 'Four Years in Germany',
+  excerpt:
+    'I arrived in Germany on 9 October 2022. Four years later, I look back at two cities, two universities, my first German workplaces, a master’s degree, a driving licence, and a lot of travel.',
+  date: '2026-11-06',
+  category: 'Life in Germany',
+  readTime: '4 min read',
+  contentHtml: `
+  <h2>Four years, and I almost missed it</h2>
+
+  <p>I arrived in Germany on 9 October 2022. Yesterday it hit me that four years have already passed. The anniversary was almost a month ago, and I didn't even notice.</p>
+
+  <p>Maybe that's a good sign. These years have been so full that I never stopped to count them.</p>
+
+  <p>So I want to pause and look back: two cities, two universities, my first German workplaces, a master's degree, a driving licence and a lot of travel. This is the story from day one until today.</p>
+
+  <h2>Day one in Weimar</h2>
+
+  <p>I came to Germany alone. I'm Tunisian, from Sfax, and I had done my bachelor's in Bahrain, fully in English. Germany meant a new country, a new language and a completely fresh start.</p>
+
+  <p>My first home was Weimar, a small city in Thuringia known for Goethe, Schiller and the Bauhaus. I started my studies at Bauhaus-Universität Weimar, which carries the name of the famous design school founded there in 1919.</p>
+
+  <p>The first weeks were all about the basics: registering my address, opening a bank account and finding my way in a language I barely spoke. Weimar is calm and easy to walk around, which made it a good place to learn how life in Germany works.</p>
+
+  <h2>My first German workplace: Qontigo</h2>
+
+  <p>My first internship in Germany was with Qontigo, a financial index and analytics company. It was my first time working inside a company here.</p>
+
+  <p>That experience mattered more than any single task. It showed me that I could build a career in Germany, not just study here.</p>
+
+  <h2>Moving to Fulda</h2>
+
+  <p>In 2023 I packed up again and moved to Fulda to start the Master's in Global Software Development (GSD) at Hochschule Fulda. The programme is taught in English and focuses on how software is built by distributed, international teams.</p>
+
+  <p>Starting over in a new city is never easy, but this time I knew how things worked. Fulda is smaller than the big German cities, but it sits right in the middle of the country, and it quickly became my base.</p>
+
+  <h2>WEPA: work, internship and master's thesis</h2>
+
+  <p>During my master's I started working with WEPA Digital alongside my studies. Later I did my internship there, and then my master's thesis.</p>
+
+  <p>This is where I grew the most as an engineer. I worked on real projects for real users, and much of what I can do today, I learned or sharpened there.</p>
+
+  <p>My thesis grew out of that work: a quality-assurance framework for testing AI agents. I later turned its methodology into <a href="https://github.com/AchrafBoudabous/agentaudit" target="_blank" rel="noopener noreferrer">AgentAudit</a>, an open-source evaluation toolkit that is now available on <a href="https://pypi.org/project/agentgrader/" target="_blank" rel="noopener noreferrer">PyPI</a>.</p>
+
+  <h2>2026: a degree and a driving licence</h2>
+
+  <p>In April 2026 I finished my master's. Combining a thesis with work wasn't always easy, but handing it in felt like closing a long chapter.</p>
+
+  <p>Three months later, in July, I got my German driving licence. Anyone who has done it here knows it is no formality: a theory exam, driving lessons and a practical exam, much of it in a language I am still learning.</p>
+
+  <p>I made my own German–English notes to study the theory questions. Passing the practical exam felt bigger than it probably sounds.</p>
+
+  <h2>Seeing Europe</h2>
+
+  <p>One of the best parts of living in Germany is how close everything is. From the middle of Europe, another country is often just a train ride or a short flight away.</p>
+
+  <p>Over these four years I have visited many countries and made more memories than I can count. Every trip showed me something new, and coming back to Germany afterwards felt more and more like coming home.</p>
+
+  <h2>What four years taught me, and what's next</h2>
+
+  <ul>
+    <li><strong>Starting over is a skill.</strong> I did it in Weimar and again in Fulda, and it gets easier every time.</li>
+    <li><strong>Language takes time.</strong> My studies and work have mostly been in English, and my German is still a work in progress. I keep working on it.</li>
+    <li><strong>Small steps add up.</strong> An internship, a job, a thesis, a licence: none felt huge on its own, but together they make four years I am proud of.</li>
+  </ul>
+
+  <p>This October I started a second master's, in Data Science, at Hochschule Fulda. I'm also looking for my next role in AI automation and backend engineering, and building open-source projects along the way.</p>
+
+  <p>Four years ago I arrived alone, not knowing what to expect. Today Germany is where my life and my work are. Here's to the next four.</p>
+`,
+},
 ];
 
 export function getPostBySlug(slug) {
