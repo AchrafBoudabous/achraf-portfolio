@@ -488,9 +488,9 @@ export const blogPosts = [
 
   <h2>2026: a degree and a driving licence</h2>
 
-  <p>In April 2026 I finished my master's. Combining a thesis with work wasn't always easy, but handing it in felt like closing a long chapter.</p>
+  <p>In March 2026 I finished my master's. Combining a thesis with work wasn't always easy, but handing it in felt like closing a long chapter.</p>
 
-  <p>Three months later, in July, I got my German driving licence. Anyone who has done it here knows it is no formality: a theory exam, driving lessons and a practical exam, much of it in a language I am still learning.</p>
+  <p>Four months later, in July, I got my German driving licence. Anyone who has done it here knows it is no formality: a theory exam, driving lessons and a practical exam, much of it in a language I am still learning.</p>
 
   <p>I made my own German–English notes to study the theory questions. Passing the practical exam felt bigger than it probably sounds.</p>
 

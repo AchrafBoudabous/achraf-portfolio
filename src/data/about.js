@@ -5,7 +5,7 @@ export const about = {
   },
 
   bio: [
-  "My name is Achraf Boudabous, a 26-year-old software engineer from Tunisia currently living in Germany. I earned my Bachelor's degree in Software Engineering from the University of Bahrain and completed my Master's in Global Software Development at Fulda University of Applied Sciences.",
+  "My name is Achraf Boudabous, a 27-year-old software engineer from Tunisia currently living in Germany. I earned my Bachelor's degree in Software Engineering from the University of Bahrain and completed my Master's in Global Software Development at Fulda University of Applied Sciences.",
   "I'm passionate about transforming innovative ideas into real-world digital solutions. Throughout my journey, I've gained hands-on experience in multiple areas of software engineering, from backend logic and API design to frontend interfaces and cloud deployment.",
   "Working and studying across Tunisia, Bahrain, and Germany has shaped me into a globally minded engineer who values collaboration and continuous learning. My main interests lie in AI automation, low-code platforms, and modern web technologies, which I use to create efficient, scalable, and user-friendly applications that make everyday tasks smarter and simpler.",
 ],
@@ -13,7 +13,20 @@ export const about = {
 
   experience: [
     {
-      role: "Working Student – AI & Automation Engineer (Python / Azure)",
+      role: "Web Developer (PHP / Laravel)",
+      period: "Nov 2026 - Present",
+      institution: "circum productions GmbH",
+      location: "Petersberg (Fulda), Germany",
+      bullets: [
+        "Develop and maintain web applications for internal processes and external clients using HTML, CSS, and JavaScript.",
+        "Build backend features with PHP and the Laravel framework.",
+        "Implement and integrate REST APIs to connect applications with internal and third-party services.",
+        "Work in a Git-based team workflow with feature branches, pull requests, and code reviews.",
+        "Use AI-assisted development tools as a core part of the team's daily workflow.",
+      ],
+    },
+    {
+      role: "AI & Automation Engineer (Python / Azure)",
   period: "May 2024 - April 2026",
   institution: "WEPA Digital",
   location: "Düsseldorf, Germany",
@@ -65,6 +78,13 @@ export const about = {
 
   education: [
     {
+      degree: "Master of Science in Data Science",
+      period: "Oct 2026 - Present",
+      institution: "Fulda University of Applied Sciences, Fulda, Germany",
+      description:
+        "Second master's degree, currently in progress.",
+    },
+    {
       degree: "Master of Science in Global Software Development",
       period: "Oct 2023 - Mar 2026",
       institution: "Fulda University of Applied Sciences, Fulda, Germany",
@@ -90,7 +110,7 @@ export const about = {
     { icon: "bot", category: "AI and Intelligent Automation", items: ["Azure AI", "Copilot Studio", "Power Virtual Agents"] },
     { icon: "zap", category: "Microsoft Power Platform", items: ["Power Automate", "Power BI", "Power Apps"] },
     { icon: "code", category: "Programming Languages", items: ["Python", "JavaScript", "TypeScript", "PHP", "Java"] },
-    { icon: "globe", category: "Web Frameworks", items: ["React", "Next.js", "Flask", "Django", "Node.js", "Vue 3"] },
+    { icon: "globe", category: "Web Frameworks", items: ["React", "Next.js", "Laravel", "Flask", "Django", "Node.js", "Vue 3"] },
     { icon: "cloud", category: "Cloud Platforms", items: ["Microsoft Azure", "Amazon Web Services (AWS)"] },
     { icon: "database", category: "Database Management", items: ["SQL", "NoSQL", "MySQL", "PostgreSQL"] },
     { icon: "git", category: "DevOps and Version Control", items: ["Git", "GitHub", "GitLab", "CI/CD"] },
